@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de mudanzas en Madrid · Mudanzas Mario y Jack</title>
+  <meta name="claude:search" content="Calculadora de presupuesto de mudanzas para una empresa de Madrid. El cliente elige su tipo de vivienda o sus muebles, la distancia, las plantas y la fecha, y ve al instante los metros cúbicos, el vehículo y una horquilla de precio con desglose. Al final envía la ficha por WhatsApp, correo o teléfono. Página de una sola columna con resumen fijo y un camión que se llena.">
+  <meta name="description" content="Calcula en un minuto los m³ y el precio orientativo de tu mudanza en Madrid con Mudanzas Mario y Jack. Desglose claro, sin registro, y envío de la ficha por WhatsApp.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#12355b">
+  <!-- PENDIENTE: cambiar por la URL definitiva cuando se publique -->
+  <link rel="canonical" href="https://mudanzas-mario-y-jack.pages.dev/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Calculadora de mudanzas · Mudanzas Mario y Jack">
+  <meta property="og:description" content="Calcula los m³ y el precio orientativo de tu mudanza en Madrid en un minuto.">
+  <meta property="og:url" content="https://mudanzas-mario-y-jack.pages.dev/">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Datos estructurados: completar telephone, address y url con los datos reales -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MovingCompany",
+    "name": "Mudanzas Mario y Jack",
+    "areaServed": "Madrid",
+    "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
+    "url": "https://mudanzas-mario-y-jack.pages.dev/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#calculadora">Saltar a la calculadora</a>
+
+  <div id="demo-banner" class="demo" hidden>
+    Vista previa: faltan los precios reales y los datos de contacto de la empresa.
+  </div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./" aria-label="Inicio, Mudanzas Mario y Jack">
+        <span class="logo" aria-hidden="true" data-bind="initials">MJ</span>
+        <span>
+          <strong data-bind="name">Mudanzas Mario y Jack</strong>
+          <small data-bind="area">Retiro, Madrid</small>
+        </span>
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#calculadora">Calcular</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1 id="hero-title">¿Cuánto cuesta tu mudanza? Lo sabes en un minuto</h1>
+        <p>Elige tu vivienda, ajusta los muebles y verás los metros cúbicos, el vehículo y una horquilla de precio con el desglose de cada concepto. Sin registrarte y sin dar datos personales.</p>
+        <fieldset class="presets">
+          <legend>Empieza por tu tipo de vivienda</legend>
+          <div id="preset-list" class="chips"></div>
+          <p class="hint">Rellena un inventario típico que luego puedes ajustar.</p>
+        </fieldset>
+      </div>
+      <figure class="truck-card" aria-hidden="true">
+        <svg class="truck" viewBox="0 0 320 150" role="presentation">
+          <rect x="8" y="22" width="200" height="92" rx="8" class="t-box"></rect>
+          <rect id="truck-fill" x="12" y="26" width="0" height="84" rx="5" class="t-fill"></rect>
+          <path d="M212 50h52l36 34v30h-88z" class="t-cab"></path>
+          <path d="M226 60h34l22 22h-56z" class="t-win"></path>
+          <rect x="4" y="112" width="300" height="8" rx="4" class="t-base"></rect>
+          <circle cx="62" cy="126" r="17" class="t-wheel"></circle>
+          <circle cx="62" cy="126" r="7" class="t-hub"></circle>
+          <circle cx="252" cy="126" r="17" class="t-wheel"></circle>
+          <circle cx="252" cy="126" r="7" class="t-hub"></circle>
+          <text id="truck-label" x="108" y="74" text-anchor="middle" class="t-text">0 %</text>
+        </svg>
+        <figcaption><span id="hero-volume">0 m³</span> · <span id="hero-vehicle">Furgoneta</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <main id="calculadora" class="wrap layout">
+    <form id="calc" class="steps" novalidate>
+      <section class="card" aria-labelledby="s1">
+        <h2 id="s1"><span class="num" aria-hidden="true">1</span> Muebles y cajas</h2>
+        <p class="hint">Pulsa + o − en cada mueble. Si algo no está en la lista, añádelo con sus medidas.</p>
+        <div class="field search">
+          <label for="item-search">Buscar un mueble</label>
+          <input id="item-search" type="search" autocomplete="off" maxlength="40" placeholder="Ej.: armario, lavadora">
+        </div>
+        <div id="rooms"></div>
+        <p id="search-empty" class="hint" hidden>No encontramos ese mueble. Añádelo abajo con sus medidas.</p>
+
+        <details class="custom">
+          <summary>Añadir otro bulto con sus medidas</summary>
+          <div class="custom-grid">
+            <div class="field wide">
+              <label for="c-name">Nombre</label>
+              <input id="c-name" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: piano, mesa de mármol">
+            </div>
+            <div class="field"><label for="c-l">Largo (cm)</label><input id="c-l" type="number" inputmode="numeric" min="1" max="400" step="1"></div>
+            <div class="field"><label for="c-w">Ancho (cm)</label><input id="c-w" type="number" inputmode="numeric" min="1" max="400" step="1"></div>
+            <div class="field"><label for="c-h">Alto (cm)</label><input id="c-h" type="number" inputmode="numeric" min="1" max="400" step="1"></div>
+            <div class="field"><label for="c-q">Unidades</label><input id="c-q" type="number" inputmode="numeric" min="1" max="99" step="1" value="1"></div>
+          </div>
+          <p id="c-error" class="error" role="alert" hidden></p>
+          <button id="c-add" type="button" class="btn secondary">Añadir bulto</button>
+          <ul id="custom-list" class="custom-list" aria-label="Bultos añadidos"></ul>
+        </details>
+
+        <div class="row-end">
+          <button id="reset" type="button" class="btn link">Empezar de cero</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="s2">
+        <h2 id="s2"><span class="num" aria-hidden="true">2</span> Ruta y accesos</h2>
+        <div class="grid2">
+          <div class="field">
+            <label for="origin">Origen (barrio o localidad)</label>
+            <input id="origin" type="text" maxlength="80" autocomplete="off" placeholder="Ej.: Retiro" aria-describedby="origin-err">
+            <p id="origin-err" class="error" hidden>Escribe de dónde sale la mudanza.</p>
+          </div>
+          <div class="field">
+            <label for="destination">Destino (barrio o localidad)</label>
+            <input id="destination" type="text" maxlength="80" autocomplete="off" placeholder="Ej.: Getafe" aria-describedby="destination-err">
+            <p id="destination-err" class="error" hidden>Escribe a dónde va la mudanza.</p>
+          </div>
+        </div>
+        <p class="hint">No pedimos la dirección exacta: la empresa te la pedirá al confirmar.</p>
+
+        <div class="field km">
+          <label for="km">Distancia aproximada en km (opcional)</label>
+          <input id="km" type="number" inputmode="numeric" min="0" max="2000" step="1" aria-describedby="km-help">
+          <p id="km-help" class="hint">Si la escribes, elegimos el tipo de traslado por ti.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Tipo de traslado</legend>
+          <div id="route-list" class="options"></div>
+          <p id="route-out" class="warn" role="status" hidden>Esa distancia supera las rutas habituales. Envía la ficha y la empresa te dará un precio a medida.</p>
+        </fieldset>
+
+        <div class="grid2">
+          <fieldset class="access">
+            <legend>Acceso en origen</legend>
+            <div class="field">
+              <label for="origin-floor">Planta</label>
+              <select id="origin-floor"></select>
+            </div>
+            <label class="check"><input id="origin-lift" type="checkbox" checked> Hay ascensor donde caben los muebles</label>
+          </fieldset>
+          <fieldset class="access">
+            <legend>Acceso en destino</legend>
+            <div class="field">
+              <label for="destination-floor">Planta</label>
+              <select id="destination-floor"></select>
+            </div>
+            <label class="check"><input id="destination-lift" type="checkbox" checked> Hay ascensor donde caben los muebles</label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="s3">
+        <h2 id="s3"><span class="num" aria-hidden="true">3</span> Fecha y servicios extra</h2>
+        <div class="field date">
+          <label for="date">Fecha aproximada (opcional)</label>
+          <input id="date" type="date" aria-describedby="date-help">
+          <p id="date-help" class="hint">Los sábados, domingos y la temporada alta pueden tener recargo; te lo mostramos en el desglose.</p>
+        </div>
+        <fieldset class="field">
+          <legend>Servicios extra</legend>
+          <div id="extra-list" class="extras"></div>
+        </fieldset>
+        <div class="field">
+          <label for="note">Nota para el equipo (opcional)</label>
+          <textarea id="note" rows="3" maxlength="500" placeholder="Ej.: calle estrecha, piano, horario preferido"></textarea>
+        </div>
+      </section>
+    </form>
+
+    <aside id="resumen" class="summary" aria-labelledby="sum-title">
+      <div class="sum-in">
+        <h2 id="sum-title">Tu presupuesto orientativo</h2>
+        <p id="sum-empty" class="hint">Elige tu vivienda o añade muebles para ver el precio.</p>
+        <div id="sum-body" hidden>
+          <p class="price" id="sum-price">—</p>
+          <p class="sub"><span id="sum-volume"></span> · <span id="sum-vehicle"></span></p>
+          <div class="meter" aria-hidden="true"><span id="sum-meter"></span></div>
+          <ul id="sum-breakdown" class="breakdown" aria-label="Desglose del precio"></ul>
+          <p id="sum-consult" class="hint" hidden></p>
+          <p id="sum-vat" class="vat"></p>
+          <p class="disclaimer">Estimación automática. El precio cerrado lo confirma la empresa tras revisar tu ficha.</p>
+        </div>
+        <p id="send-error" class="error" role="alert" hidden></p>
+        <div class="ctas">
+          <a id="btn-whatsapp" class="btn whatsapp" href="#" rel="noopener noreferrer" target="_blank">Enviar ficha por WhatsApp</a>
+          <a id="btn-call" class="btn secondary" href="#" hidden>Llamar</a>
+          <a id="btn-email" class="btn secondary" href="#" hidden>Enviar por correo</a>
+          <button id="btn-copy" type="button" class="btn secondary">Copiar ficha</button>
+          <button id="btn-print" type="button" class="btn link">Guardar en PDF o imprimir</button>
+        </div>
+        <p id="contact-text" class="hint"></p>
+        <p id="copy-status" class="status" role="status"></p>
+        <details class="preview">
+          <summary>Ver el mensaje que se enviará</summary>
+          <pre id="sum-message"></pre>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <div class="mbar" id="mbar" aria-hidden="true">
+    <div><strong id="mbar-price">—</strong><small id="mbar-volume">0 m³</small></div>
+    <a class="btn whatsapp" href="#resumen" tabindex="-1">Ver y enviar</a>
+  </div>
+
+  <p id="live" class="sr" aria-live="polite"></p>
+
+  <section id="como-funciona" class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Cómo funciona</h2>
+      <ol class="how">
+        <li><strong>Cuenta tus muebles.</strong> Parte de una vivienda tipo o súmalos uno a uno. Calculamos los m³ y el vehículo.</li>
+        <li><strong>Indica ruta, plantas y fecha.</strong> Cada recargo aparece en el desglose para que sepas de dónde sale el precio.</li>
+        <li><strong>Envía tu ficha.</strong> Por WhatsApp, correo o teléfono. La empresa revisa el inventario y te da el precio cerrado.</li>
+      </ol>
+      <div id="reviews" class="reviews" hidden>
+        <a id="reviews-link" href="#" rel="noopener noreferrer" target="_blank">Ver opiniones de clientes en Google</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="wrap faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Preguntas frecuentes</h2>
+    <details><summary>¿El precio de la calculadora es el precio final?</summary><p>No. Es una horquilla orientativa calculada con tus datos. El precio cerrado lo confirma la empresa cuando revisa tu inventario, los accesos y la fecha.</p></details>
+    <details><summary>¿Qué influye en el precio?</summary><p>Sobre todo el volumen en m³ y la distancia. También las plantas sin ascensor, la fecha y los servicios extra como el embalaje o el elevador. Todo aparece en el desglose.</p></details>
+    <details><summary>No sé cuántos metros cúbicos tengo, ¿qué hago?</summary><p>Elige tu tipo de vivienda arriba: rellenamos un inventario típico y tú quitas o añades lo que no encaje. Si dudas, deja una nota y la empresa lo revisa contigo.</p></details>
+    <details><summary>¿Guardáis mis datos?</summary><p>La calculadora funciona en tu navegador y no envía nada a ningún servidor. Solo recuerda tu inventario en este dispositivo para que no lo pierdas si recargas; puedes borrarlo con «Empezar de cero». La ficha solo sale cuando tú la envías.</p></details>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p><strong data-bind="name">Mudanzas Mario y Jack</strong> · Mudanzas y portes en <span data-bind="area">Retiro, Madrid</span></p>
+      <p id="foot-legal"></p>
+      <p><a href="privacidad.html">Aviso legal y privacidad</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

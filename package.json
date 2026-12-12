@@ -1,0 +1,11 @@
+{
+  "name": "mudanzas-calculadora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calculadora web estática de presupuestos de mudanza. Sin dependencias.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# PENDIENTE: cambiar por la URL definitiva
+Sitemap: https://mudanzas-mario-y-jack.pages.dev/sitemap.xml
