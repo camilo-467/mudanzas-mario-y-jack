@@ -1,0 +1,10 @@
+{
+  // Configuración para desplegar el sitio estático con Cloudflare Workers (Workers Builds).
+  // No hay script de Worker: solo se sirven los archivos de ./site, incluido _headers.
+  // Las rutas que no existen devuelven 404.
+  "name": "mudanzas-mario-y-jack",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site"
+  }
+}

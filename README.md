@@ -72,3 +72,10 @@ adelante un dominio propio.
 - Entradas validadas y acotadas (cantidades 0–99, medidas 1–400 cm, km 0–2000, textos con límite).
 - CSP estricta (`script-src 'self'`), sin `eval`, sin `innerHTML`, sin CDNs ni Google Fonts.
 - El aviso legal es una plantilla: debe revisarlo un abogado o gestor (RGPD y LSSI-CE).
+
+## Despliegue con Cloudflare Workers (recomendado por Cloudflare)
+
+`wrangler.jsonc` sirve la carpeta `site/` como recursos estáticos.
+En el panel: Workers & Pages → Create application → From Git repository →
+GitHub → este repositorio → Deploy (comando `npx wrangler deploy`).
+La dirección queda como `mudanzas-mario-y-jack.<tu-subdominio>.workers.dev`.
